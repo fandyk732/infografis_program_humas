@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>8 Program Strategis — SMK Al Kaaffah Kepanjen 2026/2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* ── TOKENS ── */
+:root {
+  --dark:    #1A3557;
+  --mid:     #2E6DA4;
+  --light:   #D6E4F0;
+  --accent:  #E67E22;
+  --white:   #FFFFFF;
+  --soft:    #F4F8FC;
+  --green:   #1E6B2E;
+  --greenL:  #D4EDDA;
+  --red:     #C0392B;
+  --redL:    #FADBD8;
+  --gold:    #7D6608;
+  --goldL:   #FEF9E7;
+  --gray:    #6C757D;
+  --grayL:   #F2F3F4;
+  --p1:#1A3557; --p2:#2E6DA4; --p3:#1E6B2E; --p4:#7D6608;
+  --p5:#4A235A; --p6:#0E6655; --p7:#E67E22; --p8:#5D4037;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(26,53,87,0.10);
+  --shadow-lg: 0 12px 48px rgba(26,53,87,0.16);
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: linear-gradient(160deg, #EEF2F7 0%, #E2EAF4 100%);
+  color: #1A1A1A;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideRight {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+@keyframes barFill {
+  from { width: 0; opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.anim-up   { animation: fadeUp  0.6s cubic-bezier(.22,.68,0,1.2) both; }
+.anim-in   { animation: fadeIn  0.5s ease both; }
+.d1  { animation-delay: .05s; }
+.d2  { animation-delay: .12s; }
+.d3  { animation-delay: .19s; }
+.d4  { animation-delay: .26s; }
+.d5  { animation-delay: .33s; }
+.d6  { animation-delay: .40s; }
+.d7  { animation-delay: .47s; }
+.d8  { animation-delay: .54s; }
+
+/* ── WRAPPER ── */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 12px 48px;
+}
+
+/* ════════════════════════
+   HERO HEADER
+════════════════════════ */
+.hero {
+  background: var(--dark);
+  border-radius: var(--radius);
+  padding: 32px 24px 24px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 80% 20%, rgba(46,109,164,0.45) 0%, transparent 65%),
+              radial-gradient(ellipse at 10% 90%, rgba(230,126,34,0.15) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-top-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), #F39C12, var(--accent));
+  background-size: 200%;
+  animation: shimmer 2.5s linear infinite;
+  border-radius: 4px;
+  position: absolute; top: 0; left: 0; right: 0;
+}
+.hero-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+  color: rgba(170,205,232,0.75); text-transform: uppercase;
+  margin-bottom: 10px;
+  animation: fadeIn 0.8s ease .1s both;
+}
+.hero h1 {
+  font-size: clamp(22px, 5.5vw, 36px);
+  font-weight: 900; color: white;
+  line-height: 1.15; margin-bottom: 4px;
+  animation: fadeUp 0.7s cubic-bezier(.22,.68,0,1.2) .15s both;
+}
+.hero h1 em {
+  color: var(--accent); font-style: normal;
+  display: block;
+}
+.hero-sub {
+  font-size: 13px; color: rgba(170,205,232,0.8);
+  margin-bottom: 22px;
+  animation: fadeUp 0.6s ease .25s both;
+}
+
+/* Stats pills row */
+.stats-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  animation: fadeUp 0.6s ease .35s both;
+}
+.stat-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  padding: 7px 14px;
+  backdrop-filter: blur(4px);
+  transition: background .2s, border .2s, transform .2s;
+}
+.stat-pill:hover {
+  background: rgba(255,255,255,0.13);
+  border-color: rgba(230,126,34,0.5);
+  transform: translateY(-1px);
+}
+.stat-pill .v { font-size: 15px; font-weight: 800; color: var(--accent); }
+.stat-pill .l { font-size: 11px; color: rgba(200,220,240,0.85); }
+
+/* ════════════════════════
+   SECTION LABEL
+════════════════════════ */
+.sec-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gray);
+  padding: 0 4px;
+  margin: 24px 0 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-label::after {
+  content:''; flex:1; height:1px; background: #DDE4ED;
+}
+
+/* ════════════════════════
+   PROGRAM CARDS — mobile-first 2-col
+════════════════════════ */
+.prog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .prog-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 860px) {
+  .prog-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.prog-card {
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 2px 12px rgba(26,53,87,0.08);
+  overflow: hidden;
+  transition: transform .25s cubic-bezier(.22,.68,0,1.2), box-shadow .25s;
+  cursor: default;
+  opacity: 0;
+}
+.prog-card.visible {
+  animation: fadeUp 0.55s cubic-bezier(.22,.68,0,1.2) both;
+  opacity: 1;
+}
+.prog-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 12px 32px rgba(26,53,87,0.15);
+}
+.prog-card:active {
+  transform: scale(0.97);
+}
+
+.card-head {
+  padding: 12px 14px 10px;
+  position: relative;
+  overflow: hidden;
+}
+.card-head::after {
+  content:'';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: rgba(255,255,255,0.2);
+}
+.card-code {
+  font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.75); text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.card-name {
+  font-size: 13px; font-weight: 800; color: white;
+  line-height: 1.2;
+}
+.card-body {
+  padding: 11px 14px 12px;
+}
+.card-meta {
+  font-size: 10px; color: var(--gray);
+  margin-bottom: 7px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.card-key {
+  font-size: 10px; color: #444;
+  line-height: 1.45;
+  padding-left: 8px;
+  border-left: 3px solid;
+  margin-bottom: 9px;
+}
+.card-budget {
+  background: var(--goldL);
+  border: 1px dashed #D4A90A;
+  border-radius: 8px;
+  padding: 6px 9px;
+}
+.card-budget .est {
+  font-size: 9px; font-weight: 700; color: var(--gold);
+  display: block; margin-bottom: 2px;
+}
+.card-budget .final {
+  font-size: 9px; color: var(--accent); font-style: italic;
+}
+
+/* ════════════════════════
+   TIMELINE SECTION
+════════════════════════ */
+.timeline-box {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.timeline-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--light) transparent;
+}
+.timeline-scroll::-webkit-scrollbar { height: 4px; }
+.timeline-scroll::-webkit-scrollbar-track { background: transparent; }
+.timeline-scroll::-webkit-scrollbar-thumb { background: var(--light); border-radius: 4px; }
+
+.tl-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 700px;
+  width: 100%;
+  font-size: 10px;
+}
+.tl-table thead tr:first-child th {
+  font-size: 9px; font-weight: 700; letter-spacing: .5px;
+  padding: 5px 3px; text-align: center;
+  color: rgba(255,255,255,0.9);
+}
+.tl-table thead tr:last-child th {
+  padding: 5px 3px; text-align: center;
+  font-size: 9px; font-weight: 700; color: white;
+  border-bottom: 2px solid rgba(255,255,255,0.15);
+}
+.th-2026 { background: var(--dark); }
+.th-2027 { background: var(--mid); }
+.th-exam { background: var(--red) !important; }
+.th-label { background: transparent !important; }
+
+.tl-table tbody td {
+  height: 30px;
+  border: 1px solid #EDF1F7;
+  padding: 0 2px;
+}
+.tl-label {
+  text-align: left !important;
+  padding-left: 10px !important;
+  font-weight: 700;
+  background: #FAFBFD !important;
+  border-right: 2px solid #E2EAF4 !important;
+  white-space: nowrap;
+  font-size: 10px;
+  position: sticky; left: 0;
+  z-index: 2;
+}
+.tl-bar {
+  border-radius: 6px;
+  transition: opacity .2s;
+}
+.tl-bar:hover { opacity: 0.75; }
+.tl-exam { background: rgba(192,57,43,0.05) !important; }
+.tl-empty { background: white; }
+
+/* Bar fill animation */
+.tl-bar.animbar {
+  animation: barFill 0.7s ease both;
+  transform-origin: left center;
+}
+
+.tl-note {
+  font-size: 10px; color: var(--gray);
+  margin-top: 10px; padding: 8px 10px;
+  background: var(--goldL); border-radius: 8px;
+  border-left: 3px solid var(--accent);
+}
+
+/* ════════════════════════
+   RAB TABLE
+════════════════════════ */
+.rab-box {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.rab-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--light) transparent;
+}
+.rab-scroll::-webkit-scrollbar { height: 4px; }
+.rab-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.rab-table thead th {
+  background: var(--dark); color: white;
+  padding: 10px 12px; text-align: left;
+  font-size: 10px; font-weight: 700; letter-spacing: .5px;
+}
+.rab-table thead th:last-child { text-align: center; }
+.rab-table tbody tr {
+  transition: background .15s;
+}
+.rab-table tbody tr:nth-child(even) { background: #F8FAFC; }
+.rab-table tbody tr:hover { background: var(--light); }
+.rab-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #EEF0F3;
+  vertical-align: middle;
+}
+.rab-code { font-weight: 800; font-size: 12px; }
+.rab-est  { font-weight: 700; color: var(--green); text-align: right; white-space: nowrap; }
+.rab-placeholder {
+  display: block;
+  background: var(--goldL);
+  border: 1.5px dashed #D4A90A;
+  border-radius: 7px;
+  padding: 5px 12px;
+  font-size: 10px; color: var(--gold); font-style: italic;
+  text-align: center; min-width: 140px;
+  transition: background .15s, border .15s;
+}
+.rab-placeholder:hover {
+  background: #FFF0C0;
+  border-color: var(--accent);
+}
+.rab-total td {
+  background: var(--dark) !important;
+  color: white !important;
+  font-weight: 800; font-size: 12px;
+  border-bottom: none;
+}
+.rab-total .rab-est { color: #6FDFAB !important; }
+
+/* ════════════════════════
+   CRASH CARDS
+════════════════════════ */
+.crash-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 500px) {
+  .crash-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (min-width: 760px) {
+  .crash-grid { grid-template-columns: repeat(3,1fr); }
+}
+
+.crash-card {
+  border-radius: 12px;
+  padding: 14px 15px;
+  border-left: 4px solid;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.crash-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+.crash-card.hi  { background: var(--redL);  border-color: var(--red);   }
+.crash-card.mid { background: var(--goldL); border-color: #D4A90A; }
+.crash-card.lo  { background: var(--greenL);border-color: var(--green); }
+
+.crash-badge {
+  display: inline-block;
+  font-size: 9px; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px; border-radius: 100px;
+  margin-bottom: 6px;
+}
+.hi  .crash-badge { background: var(--red);   color: white; }
+.mid .crash-badge { background: #B8860B;       color: white; }
+.lo  .crash-badge { background: var(--green);  color: white; }
+
+.crash-month {
+  font-size: 13px; font-weight: 800; margin-bottom: 5px;
+  line-height: 1.2;
+}
+.hi  .crash-month { color: var(--red); }
+.mid .crash-month { color: var(--gold); }
+.lo  .crash-month { color: var(--green); }
+
+.crash-desc {
+  font-size: 11px; color: #333; line-height: 1.5;
+}
+.crash-desc b { font-weight: 700; }
+
+/* ════════════════════════
+   FOOTER
+════════════════════════ */
+.footer {
+  background: var(--dark);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-top: 20px;
+  display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+.footer-l { font-size: 12px; color: rgba(170,205,232,0.9); line-height: 1.5; }
+.footer-l strong { color: white; }
+.footer-r { font-size: 11px; color: rgba(170,205,232,0.55); text-align: right; }
+
+/* ── FAB print button ── */
+.fab {
+  position: fixed; bottom: 20px; right: 20px;
+  background: var(--accent);
+  color: white;
+  border: none; border-radius: 50px;
+  padding: 13px 20px;
+  font-family: var(--font);
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(230,126,34,0.45);
+  display: flex; align-items: center; gap: 7px;
+  z-index: 999;
+  transition: transform .2s, box-shadow .2s;
+  animation: fadeUp 0.5s ease 0.8s both;
+}
+.fab:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(230,126,34,0.55);
+}
+.fab:active { transform: scale(0.95); }
+
+/* ── Intersection Observer target ── */
+.io-target { opacity: 0; transition: opacity .1s; }
+
+@media print {
+  body { background: white; }
+  .fab { display: none !important; }
+  .wrap { padding: 0; }
+  .hero { border-radius: 0; }
+  .prog-card, .timeline-box, .rab-box, .crash-card { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<button class="fab" onclick="window.print()">🖨 Cetak / PDF</button>
+
+<div class="wrap">
+
+  <!-- ─── HERO ─── -->
+  <div class="hero anim-in">
+    <div class="hero-top-bar"></div>
+    <div class="hero-tag">Infografis Program Tahunan · Ringkasan Eksekutif</div>
+    <h1>8 Program Strategis<em>SMK Al Kaaffah Kepanjen</em></h1>
+    <div class="hero-sub">Tahun Ajaran 2026 / 2027</div>
+    <div class="stats-row">
+      <div class="stat-pill"><span class="v">8</span><span class="l">Program</span></div>
+      <div class="stat-pill"><span class="v">±Rp83 Jt</span><span class="l">Est. Anggaran</span></div>
+      <div class="stat-pill"><span class="v">14 Bln</span><span class="l">Periode</span></div>
+      <div class="stat-pill"><span class="v">3 Jurusan</span><span class="l">Program Keahlian</span></div>
+      <div class="stat-pill"><span class="v">~100</span><span class="l">Siswa Terdampak</span></div>
+    </div>
+  </div>
+
+  <!-- ─── PROGRAM CARDS ─── -->
+  <div class="sec-label">8 Program & Anggaran</div>
+  <div class="prog-grid">
+
+    <div class="prog-card io-target" data-delay="0">
+      <div class="card-head" style="background:var(--p1)">
+        <div class="card-code">P1 · 1×/tahun</div>
+        <div class="card-name">SPMB</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span>📅 Agt 2026 – Jul 2027</span><span>👥 Calon Siswa Baru</span></div>
+        <div class="card-key" style="border-color:var(--p1)">3 gelombang, promosi digital + 8 sekolah feeder, target -+50 siswa</div>
+        <div class="card-budget"><span class="est">Est: Rp 25.150.000</span><span class="final">Final: Rp _____________</span></div>
+      </div>
+    </div>
+
+    <div class="prog-card io-target" data-delay="60">
+      <div class="card-head" style="background:var(--p2)">
+        <div class="card-code">P2 · 1 hari/tahun</div>
+        <div class="card-name">Kunjungan Industri</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span>📅 Feb – Mar 2027</span><span>👥 Semua Siswa</span></div>
+        <div class="card-key" style="border-color:var(--p2)">1 hari, 1 destinasi DUDI lokal, MOU wajib ada sebelum siswa diberangkatkan</div>
+        <div class="card-budget"><span class="est">Est: Rp 4.312.000</span><span class="final">Final: Rp _____________</span></div>
+      </div>
+    </div>
+
+    <div class="prog-card io-target" data-delay="120">
+      <div class="card-head" style="background:var(--p3)">
+        <div class="card-code">P3 · Sepanjang TA</div>
+        <div class="card-name">Program Mengajar TKJ</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span>📅 Jul 2026 – Jun 2027</span><span>👥 Guru TKJ (5 orang)</span></div>
+        <div class="card-key" style="border-color:var(--p3)">5 guru spesialisasi, 3 kelas, silabus AI terintegrasi, supervisi kaprog bulanan</div>
+        <div class="card-budget"><span class="est">Est: Rp 19.250.000</span><span class="final">Final: Rp _____________</span></div>
+      </div>
+    </div>
+
+    <div class="prog-card io-target" data-delay="180">
+      <div class="card-head" style="background:var(--p4)">
+        <div class="card-code">P4 · 5 bulan</div>
+        <div class="card-name">PKL</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span>📅 Apr – Sep 2027</span><span>👥 Kelas XII (19 siswa)</span></div>
+        <div class="card-key" style="border-color:var(--p4)">3 jurusan, radius Malang Raya, monitoring klaster 2× per siswa</div>
+        <div class="card-budget"><span class="est">Est: Rp 12.865.000</span><span class="final">Final: Rp _____________</span></div>
+      </div>
+    </div>
+
+    <div class="prog-card io-target" data-delay="240">
+      <div class="card-head" style="background:var(--p5)">
+        <div class="card-code">P5 · 2×/tahun</div>
+        <div class="card-name">Guru Tamu</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span>📅 Okt 2026 &amp; Feb 2027</span><span>👥 Semua Siswa</span></div>
+        <div class="card-key" style="border-color:var(--p5)">Wirausaha Teknik + K3 &amp; Kesiapan Kerja, lintas 3 jurusan</div>
+        <div class="card-budget"><span class="est">Est: Rp 4.000.000</span><span class="final">Final: Rp _____________</span></div>
+      </div>
+    </div>
+
+    <div class="prog-card io-target" data-delay="300">
+      <div class="card-head" style="background:var(--p6)">
+        <div class="card-code">P6 · Berkelanjutan</div>
+        <div class="card-name">Rekrutmen Kerja &amp; BKK</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span>📅 Agt 2026 – Agt 2027</span><span>👥 Alumni &amp; Kelas XII</span></div>
+        <div class="card-key" style="border-color:var(--p6)">BKK terdaftar Disnaker, ≥10 mitra, 1 Job Matching, target serap ≥60%</div>
+        <div class="card-budget"><span class="est">Est: Rp 10.000.000</span><span class="final">Final: Rp _____________</span></div>
+      </div>
+    </div>
+
+    <div class="prog-card io-target" data-delay="360">
+      <div class="card-head" style="background:var(--p7)">
+        <div class="card-code">P7 · 3×/minggu</div>
+        <div class="card-name">Media Sosial</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span>📅 Agt 2026 – Jul 2027</span><span>👥 Publik &amp; Calon Siswa</span></div>
+        <div class="card-key" style="border-color:var(--p7)">IG + TikTok + WA, 1 guru koordinator + 4–6 siswa tim konten</div>
+        <div class="card-budget"><span class="est">Est: Rp 2.000.000</span><span class="final">Final: Rp _____________</span></div>
+      </div>
+    </div>
+
+    <div class="prog-card io-target" data-delay="420">
+      <div class="card-head" style="background:var(--p8)">
+        <div class="card-code">P8 · 3 hari/tahun</div>
+        <div class="card-name">Pengabdian Masyarakat</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span>📅 Des 2026 (ideal)</span><span>👥 Kelas X (15 siswa)</span></div>
+        <div class="card-key" style="border-color:var(--p8)">Malang Selatan, iuran Rp 300rb/siswa, bus sekolah antar-jemput</div>
+        <div class="card-budget"><span class="est">Est: Rp 4.435.000</span><span class="final">Final: Rp _____________</span></div>
+      </div>
+    </div>
+
+  </div><!-- /prog-grid -->
+
+  <!-- ─── TIMELINE ─── -->
+  <div class="sec-label">Timeline Gantt — Sinkronisasi Kalender Akademik</div>
+  <div class="timeline-box io-target" data-delay="0">
+    <div class="timeline-scroll">
+    <table class="tl-table">
+      <thead>
+        <tr>
+          <th class="th-label" style="min-width:90px"></th>
+          <th colspan="5" class="th-2026" style="border-radius:6px 0 0 0">▸ 2026</th>
+          <th colspan="7" class="th-2027">▸ 2027</th>
+          <th class="th-2027" style="border-radius:0 6px 0 0">Sep</th>
+        </tr>
+        <tr>
+          <th class="th-label"></th>
+          <th class="th-2026">Agt</th>
+          <th class="th-2026">Sep</th>
+          <th class="th-2026">Okt</th>
+          <th class="th-exam">Nov🔴</th>
+          <th class="th-2026">Des</th>
+          <th class="th-exam">Jan🔴</th>
+          <th class="th-2027">Feb</th>
+          <th class="th-2027">Mar</th>
+          <th class="th-2027">Apr</th>
+          <th class="th-exam">Mei🔴</th>
+          <th class="th-2027">Jun</th>
+          <th class="th-exam">Jul🔴</th>
+          <th class="th-2027">Agt</th>
+          <th class="th-2027">Sep</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tl-label" style="color:var(--p1)">P1 SPMB</td>
+          <td style="background:var(--p1)" class="tl-bar animbar"></td>
+          <td style="background:var(--p1)" class="tl-bar animbar"></td>
+          <td style="background:var(--p1)" class="tl-bar animbar"></td>
+          <td style="background:var(--p1);opacity:.45" class="tl-bar tl-exam animbar"></td>
+          <td style="background:var(--p1)" class="tl-bar animbar"></td>
+          <td style="background:var(--p1);opacity:.45" class="tl-bar tl-exam animbar"></td>
+          <td style="background:var(--p1)" class="tl-bar animbar"></td>
+          <td style="background:var(--p1)" class="tl-bar animbar"></td>
+          <td style="background:var(--p1)" class="tl-bar animbar"></td>
+          <td style="background:var(--p1);opacity:.45" class="tl-bar tl-exam animbar"></td>
+          <td style="background:var(--p1)" class="tl-bar animbar"></td>
+          <td style="background:var(--p1)" class="tl-bar animbar"></td>
+          <td class="tl-empty tl-exam"></td>
+          <td class="tl-empty"></td>
+        </tr>
+        <tr>
+          <td class="tl-label" style="color:var(--p2)">P2 Kunj. Industri</td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+          <td style="background:var(--p2);opacity:.35" class="tl-bar animbar"></td>
+          <td class="tl-empty tl-exam"></td>
+          <td style="background:var(--p2);opacity:.35" class="tl-bar animbar"></td>
+          <td class="tl-empty tl-exam"></td>
+          <td style="background:var(--p2)" class="tl-bar animbar"></td>
+          <td style="background:var(--p2)" class="tl-bar animbar"></td>
+          <td style="background:var(--p2);opacity:.35" class="tl-bar animbar"></td>
+          <td class="tl-empty tl-exam"></td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+        </tr>
+        <tr>
+          <td class="tl-label" style="color:var(--p3)">P3 Prog. Mengajar</td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td style="background:var(--p3)" class="tl-bar animbar"></td>
+          <td class="tl-empty"></td>
+        </tr>
+        <tr>
+          <td class="tl-label" style="color:var(--p4)">P4 PKL</td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+          <td class="tl-empty"></td><td class="tl-empty tl-exam"></td>
+          <td class="tl-empty"></td><td class="tl-empty tl-exam"></td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+          <td style="background:var(--p4)" class="tl-bar animbar"></td>
+          <td style="background:var(--p4)" class="tl-bar animbar"></td>
+          <td style="background:var(--p4)" class="tl-bar animbar"></td>
+          <td style="background:var(--p4)" class="tl-bar animbar"></td>
+          <td style="background:var(--p4)" class="tl-bar animbar"></td>
+          <td style="background:var(--p4)" class="tl-bar animbar"></td>
+        </tr>
+        <tr>
+          <td class="tl-label" style="color:var(--p5)">P5 Guru Tamu</td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+          <td style="background:var(--p5)" class="tl-bar animbar" title="Kegiatan 1"></td>
+          <td class="tl-empty tl-exam"></td>
+          <td class="tl-empty"></td><td class="tl-empty tl-exam"></td>
+          <td style="background:var(--p5)" class="tl-bar animbar" title="Kegiatan 2"></td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+          <td class="tl-empty tl-exam"></td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+        </tr>
+        <tr>
+          <td class="tl-label" style="color:var(--p6)">P6 BKK</td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+          <td style="background:var(--p6)" class="tl-bar animbar"></td>
+        </tr>
+        <tr>
+          <td class="tl-label" style="color:var(--p7)">P7 Media Sosial</td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td style="background:var(--p7)" class="tl-bar animbar"></td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+        </tr>
+        <tr>
+          <td class="tl-label" style="color:var(--p8)">P8 Pengabdian</td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+          <td class="tl-empty"></td><td class="tl-empty tl-exam"></td>
+          <td style="background:var(--p8)" class="tl-bar animbar"></td>
+          <td class="tl-empty tl-exam"></td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+          <td class="tl-empty"></td><td class="tl-empty tl-exam"></td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+          <td class="tl-empty"></td><td class="tl-empty"></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="tl-note">🔴 Kolom merah = potensi bulan UTS/UAS. Sesuaikan dengan kalender akademik resmi sebelum SK diterbitkan.</p>
+  </div>
+
+  <!-- ─── RAB ─── -->
+  <div class="sec-label">Ringkasan Anggaran</div>
+  <div class="rab-box io-target" data-delay="0">
+    <div class="rab-scroll">
+    <table class="rab-table">
+      <thead>
+        <tr>
+          <th style="width:50px">Kode</th>
+          <th>Program</th>
+          <th style="text-align:right">Anggaran Estimasi</th>
+          <th style="text-align:center;min-width:170px">RAB Final (Isi di Sini)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="rab-code" style="color:var(--p1)">P1</td><td>SPMB</td><td class="rab-est">Rp 25.150.000</td><td><span class="rab-placeholder">Rp _______________</span></td></tr>
+        <tr><td class="rab-code" style="color:var(--p2)">P2</td><td>Kunjungan Industri</td><td class="rab-est">Rp 4.312.000</td><td><span class="rab-placeholder">Rp _______________</span></td></tr>
+        <tr><td class="rab-code" style="color:var(--p3)">P3</td><td>Program Mengajar TKJ</td><td class="rab-est">Rp 19.250.000</td><td><span class="rab-placeholder">Rp _______________</span></td></tr>
+        <tr><td class="rab-code" style="color:var(--p4)">P4</td><td>PKL</td><td class="rab-est">Rp 12.865.000</td><td><span class="rab-placeholder">Rp _______________</span></td></tr>
+        <tr><td class="rab-code" style="color:var(--p5)">P5</td><td>Guru Tamu (2 kegiatan)</td><td class="rab-est">Rp 4.000.000</td><td><span class="rab-placeholder">Rp _______________</span></td></tr>
+        <tr><td class="rab-code" style="color:var(--p6)">P6</td><td>Rekrutmen Kerja &amp; BKK</td><td class="rab-est">Rp 10.000.000</td><td><span class="rab-placeholder">Rp _______________</span></td></tr>
+        <tr><td class="rab-code" style="color:var(--p7)">P7</td><td>Manajemen Media Sosial</td><td class="rab-est">Rp 2.000.000</td><td><span class="rab-placeholder">Rp _______________</span></td></tr>
+        <tr><td class="rab-code" style="color:var(--p8)">P8</td><td>Pengabdian Masyarakat</td><td class="rab-est">Rp 4.435.000</td><td><span class="rab-placeholder">Rp _______________</span></td></tr>
+        <tr class="rab-total">
+          <td colspan="2">TOTAL ESTIMASI</td>
+          <td class="rab-est">Rp 82.012.000</td>
+          <td style="text-align:center;font-size:10px;opacity:.65">Isi kolom RAB Final di atas</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ─── CRASH CARDS ─── -->
+  <div class="sec-label">⚠️ Bulan Kritis — Potensi Crash Kalender Akademik</div>
+  <div class="crash-grid">
+
+    <div class="crash-card hi io-target" data-delay="0">
+      <span class="crash-badge">Risiko Tinggi</span>
+      <div class="crash-month">November 2026<br>UTS Ganjil</div>
+      <div class="crash-desc">P5 Guru Tamu 1 &amp; P8 Pengabdian aktif.<br><b>✅ Aksi:</b> Guru Tamu 1 → selesai Oktober. Pengabdian → geser ke Des minggu 1–2.</div>
+    </div>
+
+    <div class="crash-card hi io-target" data-delay="80">
+      <span class="crash-badge">Risiko Tinggi</span>
+      <div class="crash-month">Januari 2027<br>UAS Ganjil</div>
+      <div class="crash-desc">P1 SPMB Gel.1 buka pendaftaran.<br><b>✅ Aksi:</b> Buka pendaftaran Jan, tapi seleksi/wawancara → pindah ke Februari.</div>
+    </div>
+
+    <div class="crash-card hi io-target" data-delay="160">
+      <span class="crash-badge">Risiko Tinggi</span>
+      <div class="crash-month">Mei 2027<br>UTS Genap</div>
+      <div class="crash-desc">P6 Job Matching &amp; P1 SPMB Gel.2 seleksi crash.<br><b>✅ Aksi:</b> Job Matching → geser Apr atau Jun. PKL tidak terdampak (Kelas XII di industri).</div>
+    </div>
+
+    <div class="crash-card mid io-target" data-delay="60">
+      <span class="crash-badge">Perhatian</span>
+      <div class="crash-month">Oktober 2026</div>
+      <div class="crash-desc">P5 Guru Tamu 1 harus selesai sebelum UTS November.<br><b>✅ Aksi:</b> Jadwalkan minggu 1–2 Oktober. Konfirmasi narasumber September.</div>
+    </div>
+
+    <div class="crash-card mid io-target" data-delay="140">
+      <span class="crash-badge">Perhatian</span>
+      <div class="crash-month">Desember 2026</div>
+      <div class="crash-desc">P8 Pengabdian ideal di sini. UAS biasanya minggu 3–4.<br><b>✅ Aksi:</b> Pengabdian → laksanakan minggu 1–2. Jangan minggu 3–4.</div>
+    </div>
+
+    <div class="crash-card mid io-target" data-delay="220">
+      <span class="crash-badge">Perhatian</span>
+      <div class="crash-month">April 2027<br>Puncak Aktivitas</div>
+      <div class="crash-desc">4 program aktif serentak: P1, P2, P4 PKL mulai, P6 Job Matching.<br><b>✅ Aksi:</b> Kepanitiaan berbeda per program. Jangan tumpuk ke satu orang.</div>
+    </div>
+
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <div class="footer">
+    <div class="footer-l">
+      <strong>SMK Al Kaaffah Kepanjen</strong><br>
+      Program Strategis TA 2026/2027 · Infografis Eksekutif
+    </div>
+    <div class="footer-r">
+      Semua angka bersifat estimasi<br>Finalisasi setelah persetujuan kepala sekolah
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+// ── Intersection Observer — trigger card animations on scroll
+(function() {
+  const targets = document.querySelectorAll('.io-target');
+
+  if (!('IntersectionObserver' in window)) {
+    // Fallback: just show everything
+    targets.forEach(el => {
+      el.style.opacity = '1';
+      el.classList.add('visible');
+    });
+    return;
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = parseInt(el.dataset.delay || '0', 10);
+        setTimeout(() => {
+          el.style.animationDelay = delay + 'ms';
+          el.classList.add('visible');
+          if (el.classList.contains('prog-card')) {
+            el.style.animation = `fadeUp 0.55s cubic-bezier(.22,.68,0,1.2) ${delay}ms both`;
+            el.style.opacity = '1';
+          } else {
+            el.style.animation = `fadeUp 0.6s ease ${delay}ms both`;
+            el.style.opacity = '1';
+          }
+        }, delay);
+        obs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+  targets.forEach(el => obs.observe(el));
+})();
+
+// ── Timeline bar stagger animation on scroll
+(function() {
+  const tbox = document.querySelector('.timeline-box');
+  if (!tbox) return;
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bars = tbox.querySelectorAll('.animbar');
+        bars.forEach((bar, i) => {
+          bar.style.animationDelay = (i * 18) + 'ms';
+          bar.style.animationDuration = '0.5s';
+          bar.style.animationFillMode = 'both';
+        });
+        obs.unobserve(tbox);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  obs.observe(tbox);
+})();
+
+// ── Stat pill counter animation (cosmetic)
+(function() {
+  const pills = document.querySelectorAll('.stat-pill');
+  pills.forEach((pill, i) => {
+    pill.style.animationDelay = (i * 80 + 400) + 'ms';
+    pill.style.animation = `fadeUp 0.4s ease ${i * 80 + 400}ms both`;
+  });
+})();
+
+// ── Smooth hover ripple on crash cards
+document.querySelectorAll('.crash-card').forEach(card => {
+  card.addEventListener('click', function(e) {
+    const r = document.createElement('span');
+    const rect = card.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    r.style.cssText = `
+      position:absolute; width:${size}px; height:${size}px;
+      left:${e.clientX-rect.left-size/2}px;
+      top:${e.clientY-rect.top-size/2}px;
+      background:rgba(0,0,0,0.06); border-radius:50%;
+      transform:scale(0); transition:transform 0.4s, opacity 0.4s;
+      pointer-events:none;
+    `;
+    card.style.position = 'relative';
+    card.style.overflow = 'hidden';
+    card.appendChild(r);
+    requestAnimationFrame(() => {
+      r.style.transform = 'scale(1)';
+      r.style.opacity = '0';
+    });
+    setTimeout(() => r.remove(), 500);
+  });
+});
+</script>
+
+</body>
+</html>
